@@ -4,24 +4,62 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Matthew Meadows</title>
+  <meta name="description" content="Matthew Meadows is a Brooklyn-based consultant and data analyst heading into urban planning.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c7468'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='21' text-anchor='middle' fill='%23f6f3ec'%3Em%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <span class="brand">Matthew Meadows</span>
-    <nav>
-      <a href="index.html" class="active">Home</a>
-      <a href="about.html">About</a>
-    </nav>
-  </header>
-  <main>
-    <h1>Hello, I'm Matt.</h1>
-    <p class="tagline">Test page: if you can see this, GitHub Pages is working.</p>
-    <img class="hero" src="images/skyline.svg" alt="Stylized city skyline at dusk">
-    <div class="card">
-      <p>This is a placeholder homepage with a custom stylesheet, an image, and a second page. Replace it with the real content whenever you're ready.</p>
+  <a class="skip" href="#photos">Skip to photos</a>
+
+  <div class="layout">
+    <div class="side">
+      <header>
+        <a class="name" href="index.html">Matthew Meadows</a>
+        <p class="where">Brooklyn, NY</p>
+      </header>
+
+      <nav aria-label="Main">
+        <a href="index.html" aria-current="page">home</a>
+        <a href="about.html">about</a>
+      </nav>
+
+      <main class="bio">
+        <h1>hi, i'm matt.</h1>
+        <p>I live in Brooklyn and work as a consultant and data analyst at Efficio, a procurement consulting firm. I spend most of my time with data: cleaning it, building with it, and explaining what it says.</p>
+        <p>I'm heading to <a href="https://www.hunter.cuny.edu">Hunter College</a> for a master's in urban planning. I care most about housing, public transportation, and economic development, the things that shape how a city feels to live in.</p>
+        <p>If you're working on any of that, or just want to talk about cities, <a href="mailto:YOUR-EMAIL@example.com">I'd love to hear from you</a>.</p>
+      </main>
+
+      <footer class="contact">
+        <a href="mailto:YOUR-EMAIL@example.com">email</a>
+        <a href="https://www.linkedin.com/in/YOUR-HANDLE">linkedin</a>
+        <a href="https://github.com/mmeadows115">github</a>
+      </footer>
     </div>
-  </main>
-  <footer>&copy; 2026 Matthew Meadows &middot; Built on GitHub Pages</footer>
+
+    <div class="gallery" id="photos" role="group" aria-label="Photos">
+      <figure class="photo photo-a">
+        <picture>
+          <source media="(max-width: 820px)" srcset="images/bus-bench-mobile.jpg">
+          <img src="images/bus-bench-desktop.jpg" alt="Three friends sitting on a teal bench inside a graffiti-covered old transit car" fetchpriority="high">
+        </picture>
+      </figure>
+
+      <figure class="photo photo-b">
+        <picture>
+          <source media="(max-width: 820px)" srcset="images/picnic-mobile.jpg">
+          <img src="images/picnic-desktop.jpg" alt="Two friends at a picnic table on a sunny day, a paper bag of food in front of them" loading="lazy">
+        </picture>
+      </figure>
+
+      <figure class="photo photo-c">
+        <picture>
+          <source media="(max-width: 820px)" srcset="images/video-call-mobile.jpg">
+          <img src="images/video-call-desktop.jpg" alt="A video call on a monitor showing a man in a plaid shirt, with two friends relaxing in the room behind him" loading="lazy">
+        </picture>
+      </figure>
+    </div>
+  </div>
 </body>
 </html>
