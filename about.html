@@ -4,29 +4,74 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About | Matthew Meadows</title>
+  <meta name="description" content="Work, school, and interests: Matthew Meadows, Brooklyn-based consultant and data analyst heading into urban planning.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c7468'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='21' text-anchor='middle' fill='%23f6f3ec'%3Em%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <span class="brand">Matthew Meadows</span>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="about.html" class="active">About</a>
-    </nav>
-  </header>
-  <main>
-    <h1>About</h1>
-    <p class="tagline">A second page to confirm links and shared styles work.</p>
-    <div class="card">
-      <p>Brooklyn-based consultant and data analyst heading into urban planning.</p>
-      <ul class="interests">
-        <li>Cities and transportation</li>
-        <li>Data and mapping</li>
-        <li>Planning school (coming up)</li>
-      </ul>
+  <div class="layout">
+    <div class="side">
+      <header>
+        <a class="name" href="index.html">Matthew Meadows</a>
+        <p class="where">Brooklyn, NY</p>
+      </header>
+
+      <nav aria-label="Main">
+        <a href="index.html">home</a>
+        <a href="about.html" aria-current="page">about</a>
+      </nav>
+
+      <footer class="contact">
+        <a href="mailto:YOUR-EMAIL@example.com">email</a>
+        <a href="https://www.linkedin.com/in/YOUR-HANDLE">linkedin</a>
+        <a href="https://github.com/mmeadows115">github</a>
+      </footer>
     </div>
-    <p><a href="index.html">&larr; Back to home</a></p>
-  </main>
-  <footer>&copy; 2026 Matthew Meadows &middot; Built on GitHub Pages</footer>
+
+    <main class="page">
+      <h1>about</h1>
+      <p class="lead">A consultant and data analyst in Brooklyn, getting ready to become an urban planner.</p>
+
+      <dl class="facts">
+        <div>
+          <dt class="label">work</dt>
+          <dd>Management consultant and data engineer/analyst at Efficio, a procurement consulting firm.</dd>
+        </div>
+        <div>
+          <dt class="label">school</dt>
+          <dd>
+            Master of Urban Planning, Hunter College.
+            <ul>
+              <li>Intro to Planning</li>
+              <li>Land Use</li>
+              <li>People and the Environment</li>
+              <li>Urban Data Analysis</li>
+              <li>Intro to GIS</li>
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt class="label">skills</dt>
+          <dd>Data analysis and engineering. GIS certificate from UC Davis.</dd>
+        </div>
+        <div>
+          <dt class="label">interested in</dt>
+          <dd>Housing development, public transportation, economic development.</dd>
+        </div>
+        <div>
+          <dt class="label">say hi</dt>
+          <dd><a href="mailto:YOUR-EMAIL@example.com">Email me</a>. Coffee is always a good idea.</dd>
+        </div>
+      </dl>
+
+      <figure class="photo">
+        <picture>
+          <source media="(max-width: 820px)" srcset="images/picnic-mobile.jpg">
+          <img src="images/picnic-desktop.jpg" alt="Two friends at a picnic table on a sunny day, a paper bag of food in front of them" loading="lazy">
+        </picture>
+      </figure>
+    </main>
+  </div>
 </body>
 </html>
