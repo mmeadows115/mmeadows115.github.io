@@ -7,72 +7,70 @@
   <meta name="description" content="Work, school, and interests: Matt Meadows, Brooklyn-based data analyst and urban planning student at Hunter College.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c7468'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='21' text-anchor='middle' fill='%23f6f3ec'%3Em%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/CallingCode-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="layout">
     <div class="side">
-      <header>
-        <a class="name" href="index.html">Matthew Meadows</a>
-        <p class="where">Brooklyn, NY</p>
-      </header>
+      <main class="page">
+        <h1>about</h1>
+        <p class="lead">A data analyst in Brooklyn, studying to become an urban planner.</p>
 
-      <nav aria-label="Main">
-        <a href="index.html">home</a>
-        <a href="about.html" aria-current="page">about</a>
-      </nav>
+        <dl class="facts">
+          <div>
+            <dt>work</dt>
+            <dd>Management consultant and data engineer/analyst at Efficio, a procurement consulting firm.</dd>
+          </div>
+          <div>
+            <dt>school</dt>
+            <dd>
+              Master of Urban Planning, Hunter College.
+              <ul>
+                <li>Intro to Planning</li>
+                <li>Land Use</li>
+                <li>People and the Environment</li>
+                <li>Urban Data Analysis</li>
+                <li>Intro to GIS</li>
+              </ul>
+            </dd>
+          </div>
+          <div>
+            <dt>skills</dt>
+            <dd>Data analysis and engineering. GIS certificate from UC Davis. Studied computer science and math at Columbia.</dd>
+          </div>
+          <div>
+            <dt>interested in</dt>
+            <dd>Housing development, public transportation, economic development.</dd>
+          </div>
+          <div>
+            <dt>say hi</dt>
+            <dd><a href="mailto:mmeadows115@gmail.com">Email me</a>. Coffee is always a good idea.</dd>
+          </div>
+        </dl>
+      </main>
 
       <footer class="contact">
         <a href="mailto:mmeadows115@gmail.com">email</a>
         <a href="https://www.linkedin.com/in/matthew-meadows-0b257821a/">linkedin</a>
         <a href="https://github.com/mmeadows115/">github</a>
         <a href="https://www.instagram.com/matt.lm02/">instagram</a>
+        <a href="https://www.strava.com/athletes/63359459">strava</a>
       </footer>
     </div>
 
-    <main class="page">
-      <h1>about</h1>
-      <p class="lead">A data analyst in Brooklyn, studying to become an urban planner.</p>
+    <div class="paper">
+      <nav aria-label="Main">
+        <a href="index.html">home</a>
+        <a href="about.html" aria-current="page">about</a>
+      </nav>
 
-      <dl class="facts">
-        <div>
-          <dt class="label">work</dt>
-          <dd>Management consultant and data engineer/analyst at Efficio, a procurement consulting firm.</dd>
-        </div>
-        <div>
-          <dt class="label">school</dt>
-          <dd>
-            Master of Urban Planning, Hunter College.
-            <ul>
-              <li>Intro to Planning</li>
-              <li>Land Use</li>
-              <li>People and the Environment</li>
-              <li>Urban Data Analysis</li>
-              <li>Intro to GIS</li>
-            </ul>
-          </dd>
-        </div>
-        <div>
-          <dt class="label">skills</dt>
-          <dd>Data analysis and engineering. GIS certificate from UC Davis. Studied computer science and math at Columbia.</dd>
-        </div>
-        <div>
-          <dt class="label">interested in</dt>
-          <dd>Housing development, public transportation, economic development.</dd>
-        </div>
-        <div>
-          <dt class="label">say hi</dt>
-          <dd><a href="mailto:mmeadows115@gmail.com">Email me</a>. Coffee is always a good idea.</dd>
-        </div>
-      </dl>
-
-      <figure class="photo">
-        <picture>
-          <source media="(max-width: 820px)" srcset="images/picnic-mobile.jpg">
-          <img src="images/picnic-desktop.jpg" alt="Two friends at a picnic table on a sunny day, a paper bag of food in front of them" loading="lazy">
-        </picture>
-      </figure>
-    </main>
+      <div class="gallery gallery-single">
+        <figure class="photo photo-b">
+          <img src="images/picnic-mobile.jpg" alt="Two friends at a picnic table on a sunny day, a paper bag of food in front of them" loading="lazy">
+        </figure>
+      </div>
+    </div>
   </div>
 </body>
 </html>
