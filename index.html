@@ -15,7 +15,7 @@
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body id="top">
-  <a class="skip" href="#desktop">skip to content</a>
+  <a class="skip" href="#about">skip to content</a>
 
   <header class="menubar">
     <a class="badge" href="index.html" aria-label="matt meadows, home">
@@ -33,70 +33,50 @@
   </header>
 
   <main>
-    <section class="hero" aria-label="Intro">
+    <section class="hero hero-home" aria-label="Intro">
       <canvas data-scene tabindex="0" role="img"
-        aria-label="Pixel-art Brooklyn waterfront showing the current sky in New York: a bridge with a subway train crossing, the Manhattan skyline, brownstones, and a little pixel Matt walking along the promenade. Click or tap to send him somewhere; arrow keys work too."></canvas>
-      <p class="hint" aria-hidden="true">tap the street to walk · tap me to say hi</p>
+        aria-label="Pixel-art Brooklyn waterfront showing the current sky in New York: a bridge with a subway train crossing, the Manhattan skyline, brownstones, and a little pixel Matt walking along the promenade. Click or tap the street to send him somewhere; arrow keys work too."></canvas>
 
-      <div class="dialog" data-dialog>
-        <img class="dialog-face" src="images/avatar.svg" alt="" width="64" height="64">
-        <p class="dialog-name" aria-hidden="true">matt</p>
-        <div class="dialog-lines">
-          <p data-line>hi, i'm matt! welcome to my little corner of brooklyn.</p>
-          <p data-line>i'm a data analyst, studying urban planning at hunter college.</p>
-          <p data-line>tap the street and i'll walk over. the sky up there matches the real one in brooklyn right now.</p>
-          <p data-line>scroll down to look around, or come say hi ↓</p>
+      <div class="hero-wins">
+        <article class="win win-about" id="about" style="--title: var(--indigo)" aria-labelledby="t-about">
+          <header class="win-bar">
+            <span class="win-dot" aria-hidden="true"></span>
+            <h2 id="t-about">about_me.txt</h2>
+            <button class="win-min" type="button" data-min aria-expanded="true" aria-label="Minimize about_me.txt">–</button>
+          </header>
+          <div class="win-body">
+            <h1 class="hello" data-type>hi, i'm matt,</h1>
+            <p>I live in Brooklyn. I'm a data analyst at Efficio and I'm pursuing a Master of Urban Planning at <a href="https://www.hunter.cuny.edu">Hunter College</a>, after studying computer science and math at Columbia.</p>
+            <p>I like discovering the patterns underneath data, and I research housing and economic development: what gets built, where, and who it's for. My professional aim is to work toward improving the quality of life of the people who call New York City home.</p>
+            <p>In my spare time I'm an <a href="https://www.strava.com/athletes/63359459">extreme pedestrian</a>. I like exploring the city on runs and on my bike, ideally through a neighborhood I haven't been to yet. I also enjoy watching movies, playing chess, and spending time with my friends.</p>
+            <p>If you're thinking about housing, transit, or cities in general, <a href="mailto:mmeadows115@gmail.com">send me an email</a> and let's grab a coffee.</p>
+          </div>
+        </article>
+
+        <div class="hero-side">
+          <article class="win win-contact" style="--title: var(--pink); --title-ink: var(--line)" aria-labelledby="t-contact">
+            <header class="win-bar">
+              <span class="win-dot" aria-hidden="true"></span>
+              <h2 id="t-contact">say_hi.exe</h2>
+              <button class="win-min" type="button" data-min aria-expanded="true" aria-label="Minimize say_hi">–</button>
+            </header>
+            <div class="win-body">
+              <p class="contact-lead">Email is the best way to reach me. I'm always up for a coffee and a conversation about cities.</p>
+              <ul class="btns">
+                <li><a class="btn" href="mailto:mmeadows115@gmail.com"><span>email <small>mmeadows115@gmail.com</small></span><i aria-hidden="true">▸</i></a></li>
+                <li><a class="btn" href="https://www.linkedin.com/in/matthew-meadows-0b257821a/"><span>linkedin <small>matthew-meadows</small></span><i aria-hidden="true">▸</i></a></li>
+                <li><a class="btn" href="https://github.com/mmeadows115/"><span>github <small>mmeadows115</small></span><i aria-hidden="true">▸</i></a></li>
+                <li><a class="btn" href="https://www.instagram.com/matt.lm02/"><span>instagram <small>@matt.lm02</small></span><i aria-hidden="true">▸</i></a></li>
+                <li><a class="btn" href="https://www.strava.com/athletes/63359459"><span>strava <small>runs + rides</small></span><i aria-hidden="true">▸</i></a></li>
+              </ul>
+            </div>
+          </article>
+          <p class="hint" aria-hidden="true">tap the street to walk · tap me to say hi</p>
         </div>
-        <button class="dialog-next" type="button" data-next aria-label="Next line">▼</button>
       </div>
     </section>
 
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>★ hi, i'm matt ★ data analyst ★ urban planning @ hunter college ★ housing · transit · economic development ★ extreme pedestrian ★ say hi: mmeadows115@gmail.com </span>
-        <span>★ hi, i'm matt ★ data analyst ★ urban planning @ hunter college ★ housing · transit · economic development ★ extreme pedestrian ★ say hi: mmeadows115@gmail.com </span>
-      </div>
-    </div>
-
-    <section class="desktop" id="desktop" aria-label="About Matt">
-      <article class="win win-about" style="--title: var(--indigo)" aria-labelledby="t-about">
-        <header class="win-bar">
-          <span class="win-dot" aria-hidden="true"></span>
-          <h2 id="t-about">about_me.txt</h2>
-          <button class="win-min" type="button" data-min aria-expanded="true" aria-label="Minimize about_me.txt">–</button>
-        </header>
-        <div class="win-body">
-          <h1 class="hello">hi, i'm matt,</h1>
-          <p>I live in Brooklyn. I'm a data analyst at Efficio and I'm pursuing a Master of Urban Planning at <a href="https://www.hunter.cuny.edu">Hunter College</a>, after studying computer science and math at Columbia.</p>
-          <p>I like discovering the patterns underneath data, and I research housing and economic development: what gets built, where, and who it's for. My professional aim is to work toward improving the quality of life of the people who call New York City home.</p>
-          <p>In my spare time I'm an <a href="https://www.strava.com/athletes/63359459">extreme pedestrian</a>. I like exploring the city on runs and on my bike, ideally through a neighborhood I haven't been to yet. I also enjoy watching movies, playing chess, and spending time with my friends.</p>
-          <p>If you're thinking about housing, transit, or cities in general, <a href="mailto:mmeadows115@gmail.com">send me an email</a> and let's grab a coffee.</p>
-        </div>
-      </article>
-
-      <article class="win win-id" style="--title: var(--tomato)" aria-labelledby="t-id">
-        <header class="win-bar">
-          <span class="win-dot" aria-hidden="true"></span>
-          <h2 id="t-id">matt.id</h2>
-          <button class="win-min" type="button" data-min aria-expanded="true" aria-label="Minimize matt.id">–</button>
-        </header>
-        <div class="win-body id-card">
-          <div class="id-photo">
-            <img src="images/avatar.svg" alt="Blocky pixel avatar of Matt: swept-up blond hair, a big grin, and a green bomber jacket" width="160" height="160">
-            <span class="id-chip" aria-hidden="true">NYC</span>
-          </div>
-          <dl class="id-fields">
-            <div><dt>name</dt><dd>matt meadows</dd></div>
-            <div><dt>role</dt><dd>data analyst @ efficio</dd></div>
-            <div><dt>school</dt><dd>master of urban planning @ hunter</dd></div>
-            <div><dt>studied</dt><dd>cs + math @ columbia</dd></div>
-            <div><dt>base</dt><dd>brooklyn, ny</dd></div>
-            <div><dt>local time</dt><dd><time data-clock>--:--</time></dd></div>
-            <div><dt>status</dt><dd><i class="status-dot" aria-hidden="true"></i>up for a coffee</dd></div>
-          </dl>
-        </div>
-      </article>
-
+    <section class="desktop" id="photos" aria-label="Photos">
       <article class="win win-photos" style="--title: var(--teal)" aria-labelledby="t-photos">
         <header class="win-bar">
           <span class="win-dot" aria-hidden="true"></span>
@@ -129,52 +109,9 @@
           </ul>
         </div>
       </article>
-
-      <article class="win win-likes" style="--title: var(--sun); --title-ink: var(--line)" aria-labelledby="t-likes">
-        <header class="win-bar">
-          <span class="win-dot" aria-hidden="true"></span>
-          <h2 id="t-likes">interests.exe</h2>
-          <button class="win-min" type="button" data-min aria-expanded="true" aria-label="Minimize interests">–</button>
-        </header>
-        <div class="win-body">
-          <ul class="likes">
-            <li><img src="images/icons/housing.svg" alt="" width="12" height="12">housing</li>
-            <li><img src="images/icons/transit.svg" alt="" width="12" height="12">transit</li>
-            <li><img src="images/icons/economy.svg" alt="" width="12" height="12">economic development</li>
-            <li><img src="images/icons/data.svg" alt="" width="12" height="12">data</li>
-            <li><img src="images/icons/running.svg" alt="" width="12" height="12">running</li>
-            <li><img src="images/icons/biking.svg" alt="" width="12" height="12">biking</li>
-            <li><img src="images/icons/movies.svg" alt="" width="12" height="12">movies</li>
-            <li><img src="images/icons/chess.svg" alt="" width="12" height="12">chess</li>
-            <li><img src="images/icons/friends.svg" alt="" width="12" height="12">friends</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="win win-contact" style="--title: var(--pink); --title-ink: var(--line)" aria-labelledby="t-contact">
-        <header class="win-bar">
-          <span class="win-dot" aria-hidden="true"></span>
-          <h2 id="t-contact">say_hi.exe</h2>
-          <button class="win-min" type="button" data-min aria-expanded="true" aria-label="Minimize say_hi">–</button>
-        </header>
-        <div class="win-body">
-          <p class="contact-lead">Email is the best way to reach me. I'm always up for a coffee and a conversation about cities.</p>
-          <ul class="btns">
-            <li><a class="btn" href="mailto:mmeadows115@gmail.com"><span>email <small>mmeadows115@gmail.com</small></span><i aria-hidden="true">▸</i></a></li>
-            <li><a class="btn" href="https://www.linkedin.com/in/matthew-meadows-0b257821a/"><span>linkedin <small>matthew-meadows</small></span><i aria-hidden="true">▸</i></a></li>
-            <li><a class="btn" href="https://github.com/mmeadows115/"><span>github <small>mmeadows115</small></span><i aria-hidden="true">▸</i></a></li>
-            <li><a class="btn" href="https://www.instagram.com/matt.lm02/"><span>instagram <small>@matt.lm02</small></span><i aria-hidden="true">▸</i></a></li>
-            <li><a class="btn" href="https://www.strava.com/athletes/63359459"><span>strava <small>runs + rides</small></span><i aria-hidden="true">▸</i></a></li>
-          </ul>
-        </div>
-      </article>
     </section>
   </main>
 
-  <footer class="foot">
-    <p>built by hand in brooklyn, ny · © 2026 matt meadows</p>
-    <a href="#top" class="foot-top">▲ back to top</a>
-  </footer>
 
   <dialog class="viewer win" aria-labelledby="t-viewer" style="--title: var(--indigo)">
     <header class="win-bar">
