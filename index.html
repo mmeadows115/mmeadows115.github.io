@@ -7,61 +7,66 @@
   <meta name="description" content="Matt Meadows is a Brooklyn-based data analyst and urban planning student at Hunter College.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c7468'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='21' text-anchor='middle' fill='%23f6f3ec'%3Em%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/CallingCode-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script>
+    // Hide the bio until typewriter.js starts typing it (never longer than 3s).
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("tw-pending");
+      setTimeout(function () { document.documentElement.classList.remove("tw-pending"); }, 3000);
+    }
+  </script>
 </head>
 <body>
   <a class="skip" href="#photos">Skip to photos</a>
 
   <div class="layout">
     <div class="side">
-      <header>
-        <a class="name" href="index.html">Matthew Meadows</a>
-        <p class="where">Brooklyn, NY</p>
-      </header>
+      <main class="bio" data-typewriter>
+        <h1>hi, i'm matt,</h1>
+        <p>I live in Brooklyn. I'm a data analyst at Efficio and I'm pursuing a Master of Urban Planning at <a href="https://www.hunter.cuny.edu">Hunter College</a>, after studying computer science and math at Columbia.</p>
+        <p>I like discovering the patterns underneath data, and I research housing and economic development: what gets built, where, and who it's for. My professional aim is to work toward improving the quality of life of the people who call New York City home.</p>
+        <p>In my spare time I'm an <a href="https://www.strava.com/athletes/63359459">extreme pedestrian</a>. I like exploring the city on runs and on my bike, ideally through a neighborhood I haven't been to yet. I also enjoy watching movies and spending time with my friends.</p>
+        <p>If you're thinking about housing, transit, or cities in general, <a href="mailto:mmeadows115@gmail.com">send me an email</a> and let's grab a coffee.</p>
+      </main>
 
+      <footer class="contact" data-typewriter>
+        <a href="mailto:mmeadows115@gmail.com">email</a>
+        <a href="https://www.linkedin.com/in/matthew-meadows-0b257821a/">linkedin</a>
+        <a href="https://github.com/mmeadows115/">github</a>
+        <a href="https://www.instagram.com/matt.lm02/">instagram</a>
+        <a href="https://www.strava.com/athletes/63359459">strava</a>
+      </footer>
+    </div>
+
+    <div class="paper">
       <nav aria-label="Main">
         <a href="index.html" aria-current="page">home</a>
         <a href="about.html">about</a>
       </nav>
 
-      <main class="bio">
-        <h1>hi, i'm matt,</h1>
-        <p>I live in Brooklyn. I'm a data analyst at Efficio and I'm pursuing a Master of Urban Planning at <a href="https://www.hunter.cuny.edu">Hunter College</a>, after studying computer science and math at Columbia.</p>
-        <p>I like discovering the patterns underneath data, and I research housing and economic development: what gets built, where, and who it's for. My professional aim is to work toward improving the quality of life of the people who call New York City home.</p>
-        <p>In my spare time I'm an extreme pedestrian. I like exploring the city on runs and on my bike, ideally through a neighborhood I haven't been to yet. I also enjoy watching movies and spending time with my friends.</p>
-        <p>If you're thinking about housing, transit, or cities in general, <a href="mailto:mmeadows115@gmail.com">send me an email</a> and let's grab a coffee.</p>
-      </main>
+      <div class="gallery" id="photos" role="group" aria-label="Photos">
+        <figure class="photo photo-a">
+          <picture>
+            <source media="(max-width: 820px)" srcset="images/bus-bench-mobile.jpg">
+            <img src="images/bus-bench-desktop.jpg" alt="Three friends sitting on a teal bench inside a graffiti-covered old transit car" fetchpriority="high">
+          </picture>
+        </figure>
 
-      <footer class="contact">
-        <a href="mailto:mmeadows115@gmail.com">email</a>
-        <a href="https://www.linkedin.com/in/matthew-meadows-0b257821a/">linkedin</a>
-        <a href="https://github.com/mmeadows115/">github</a>
-        <a href="https://www.instagram.com/matt.lm02/">instagram</a>
-      </footer>
-    </div>
+        <figure class="photo photo-b">
+          <img src="images/picnic-mobile.jpg" alt="Two friends at a picnic table on a sunny day, a paper bag of food in front of them" loading="lazy">
+        </figure>
 
-    <div class="gallery" id="photos" role="group" aria-label="Photos">
-      <figure class="photo photo-a">
-        <picture>
-          <source media="(max-width: 820px)" srcset="images/bus-bench-mobile.jpg">
-          <img src="images/bus-bench-desktop.jpg" alt="Three friends sitting on a teal bench inside a graffiti-covered old transit car" fetchpriority="high">
-        </picture>
-      </figure>
-
-      <figure class="photo photo-b">
-        <picture>
-          <source media="(max-width: 820px)" srcset="images/picnic-mobile.jpg">
-          <img src="images/picnic-desktop.jpg" alt="Two friends at a picnic table on a sunny day, a paper bag of food in front of them" loading="lazy">
-        </picture>
-      </figure>
-
-      <figure class="photo photo-c">
-        <picture>
-          <source media="(max-width: 820px)" srcset="images/video-call-mobile.jpg">
-          <img src="images/video-call-desktop.jpg" alt="A video call on a monitor showing a man in a plaid shirt, with two friends relaxing in the room behind him" loading="lazy">
-        </picture>
-      </figure>
+        <figure class="photo photo-c">
+          <picture>
+            <source media="(max-width: 820px)" srcset="images/video-call-mobile.jpg">
+            <img src="images/video-call-desktop.jpg" alt="A video call on a monitor showing a man in a plaid shirt, with two friends relaxing in the room behind him" loading="lazy">
+          </picture>
+        </figure>
+      </div>
     </div>
   </div>
+
+  <script src="typewriter.js"></script>
 </body>
 </html>
