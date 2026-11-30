@@ -167,14 +167,13 @@ button { font: inherit; color: inherit; }
 .sky-label { color: var(--muted); }
 .sky-btn:hover .sky-label { color: #1d1b3a; }
 .clock { display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
-.live, .status-dot {
+.live {
   display: inline-block;
   width: 0.55rem; height: 0.55rem;
   background: var(--tomato);
   border: 2px solid var(--line);
   animation: blink 1.2s steps(1) infinite;
 }
-.status-dot { background: #36d17a; margin-right: 0.45rem; vertical-align: -0.05em; }
 
 /* ---------- hero scene ---------- */
 
@@ -186,6 +185,50 @@ button { font: inherit; color: inherit; }
   overflow: hidden;
 }
 .hero-sm { height: clamp(18rem, 46vh, 34rem); }
+.hero-home { height: max(40rem, calc(100vh - 3.6rem)); }
+
+/* Windows float over the sky; the bottom ~22% (the promenade and street) stays clear
+   so pixel Matt can walk around. Clicks between the windows still reach the scene. */
+.hero-wins {
+  position: absolute;
+  top: clamp(1.25rem, 4vh, 3rem);
+  bottom: 22%;
+  left: clamp(1rem, 3vw, 3.5rem);
+  right: clamp(1rem, 3vw, 3.5rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  pointer-events: none;
+}
+.hero-wins > * { pointer-events: auto; }
+.hero-wins .win-about {
+  width: min(36rem, 48%);
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.hero-wins .win-about .win-body {
+  overflow-y: auto;
+  font-size: 0.92rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--indigo) var(--soft);
+}
+.hero-wins .hello { font-size: clamp(1.8rem, 2.6vw, 2.9rem); }
+.hero-side {
+  width: min(21rem, 34%);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.9rem;
+}
+.hero-side .win { width: 100%; }
+.hero-side .win-body { padding: 1rem 1.1rem 1.2rem; }
+.hero-side .contact-lead { font-size: 0.88rem; margin-bottom: 0.8rem; }
+.hero-side .btns { gap: 0.55rem; }
+.hero-side .btn { padding: 0.4rem 0.45rem 0.4rem 0.8rem; font-size: 0.92rem; }
+.hero-side .btn i { width: 1.6rem; height: 1.6rem; }
+.hero-side .hint { pointer-events: none; }
 .hero canvas {
   position: absolute;
   inset: 0;
@@ -198,9 +241,6 @@ button { font: inherit; color: inherit; }
 .hero canvas:focus-visible { outline: 3px dashed var(--sun); outline-offset: -6px; }
 
 .hint {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
   margin: 0;
   padding: 0.25rem 0.6rem;
   font-size: 0.8rem;
@@ -274,31 +314,6 @@ button { font: inherit; color: inherit; }
 .dialog-next.is-last::before { content: "↺"; font-size: 1rem; }
 .dialog-next.is-last { font-size: 0; }
 
-/* ---------- LED ticker ---------- */
-
-.ticker {
-  position: relative;
-  overflow: hidden;
-  background: #12102a;
-  border-bottom: 2px solid var(--line);
-  color: var(--led);
-  font-size: 1.05rem;
-  padding: 0.55rem 0;
-  white-space: nowrap;
-  text-shadow: 0 0 6px rgba(255, 179, 71, 0.8);
-}
-.ticker::after { /* LED dot grid over the text */
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    repeating-linear-gradient(90deg, rgba(18, 16, 42, 0.55) 0 1px, transparent 1px 3px),
-    repeating-linear-gradient(0deg, rgba(18, 16, 42, 0.55) 0 1px, transparent 1px 3px);
-  pointer-events: none;
-}
-.ticker-track { display: inline-flex; animation: marquee 48s linear infinite; }
-.ticker-track span { padding-right: 2rem; }
-
 /* ---------- desktop of windows ---------- */
 
 .desktop {
@@ -322,17 +337,15 @@ body { background-image: radial-gradient(var(--desk-dot) 1.5px, transparent 1.7p
 }
 .win.is-dragging { box-shadow: 0.7rem 0.7rem 0 var(--line); }
 
-.win-about { grid-column: span 7; }
-.win-id { grid-column: span 5; }
+.desktop .win-about { grid-column: span 7; }
+.win-side { grid-column: span 5; }
 .win-photos { grid-column: span 12; }
-.win-likes { grid-column: span 7; }
-.win-contact { grid-column: span 5; }
-.win-half { grid-column: span 6; }
+.win-third { grid-column: span 4; }
 .win-wide { grid-column: span 12; }
 
 /* windows "boot" in, a few chunky frames at a time */
-.js .desktop .win { opacity: 0; }
-.js .desktop .win.is-open {
+.js .win:not(.viewer) { opacity: 0; }
+.js .win:not(.viewer).is-open {
   opacity: 1;
   animation: boot 0.55s steps(6, jump-end) var(--boot-delay, 0s) both;
 }
@@ -400,41 +413,6 @@ body { background-image: radial-gradient(var(--desk-dot) 1.5px, transparent 1.7p
   animation: blink 1s steps(1) infinite;
 }
 .lead { font-size: 1.15rem; }
-
-/* ID card */
-.id-card { display: grid; grid-template-columns: auto 1fr; gap: 1.4rem; align-items: start; }
-.id-photo {
-  position: relative;
-  width: clamp(7rem, 11vw, 10rem);
-  aspect-ratio: 1;
-  background: var(--sun);
-  border: 2px solid var(--line);
-  border-radius: 0.3rem;
-  overflow: hidden;
-}
-.id-photo img { width: 100%; height: 100%; image-rendering: pixelated; display: block; animation: idle-bob 2.4s steps(2) infinite; }
-.id-photo::after { /* scanline sweeping over the photo */
-  content: "";
-  position: absolute;
-  left: 0; right: 0; top: -20%;
-  height: 20%;
-  background: linear-gradient(transparent, rgba(255, 255, 255, 0.55), transparent);
-  animation: scan 3s linear infinite;
-}
-.id-chip {
-  position: absolute;
-  right: 0.3rem; bottom: 0.3rem;
-  padding: 0 0.3rem;
-  font-size: 0.65rem;
-  background: var(--indigo);
-  color: #fff;
-  border: 2px solid var(--line);
-}
-.id-fields { margin: 0; display: grid; gap: 0.15rem; }
-.id-fields div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.5rem; padding: 0.3rem 0; border-bottom: 2px dotted var(--desk-dot); }
-.id-fields div:last-child { border-bottom: 0; }
-.id-fields dt { color: var(--muted); }
-.id-fields dd { margin: 0; }
 
 /* photos */
 .photos {
@@ -578,22 +556,6 @@ body { background-image: radial-gradient(var(--desk-dot) 1.5px, transparent 1.7p
 }
 .arrows li::before { content: "▸ "; color: var(--tomato); }
 
-/* ---------- footer ---------- */
-
-.foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem 2rem;
-  padding: 1.25rem clamp(1rem, 3vw, 3rem);
-  background: #12102a;
-  color: #cfcaf0;
-  border-top: 2px solid var(--line);
-  font-size: 0.85rem;
-}
-.foot p { margin: 0; }
-.foot-top { text-decoration: none; color: var(--sun); }
-
 /* ---------- photo viewer ---------- */
 
 .viewer {
@@ -643,10 +605,23 @@ body { background-image: radial-gradient(var(--desk-dot) 1.5px, transparent 1.7p
   .badge-text, .sky-label, .clock { display: none; }
   .badge { padding: 0.15rem; }
 
-  .hero { height: auto; display: flex; flex-direction: column; background: var(--desk); }
-  .hero canvas { position: relative; height: 56vh; min-height: 20rem; }
+  .hero { height: auto; display: flex; flex-direction: column; background: transparent; border-bottom: 0; }
+  .hero canvas { position: relative; height: 56vh; min-height: 20rem; border-bottom: 2px solid var(--line); }
+  .hero-home { height: auto; }
+  .hero-wins {
+    position: static;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.5rem;
+    padding: 1.5rem 0.9rem 0.5rem;
+    pointer-events: auto;
+  }
+  .hero-wins .win-about, .hero-side { width: auto; max-height: none; }
+  .hero-wins .win-about .win-body { overflow: visible; font-size: 1rem; }
+  .hero-side { align-items: stretch; }
+  .hero-side .hint { position: absolute; top: 0.6rem; right: 0.6rem; }
   .hero-sm canvas { height: 38vh; min-height: 15rem; }
-  .hint { font-size: 0.7rem; top: 0.6rem; right: 0.6rem; }
+  .hint { font-size: 0.7rem; }
   .dialog {
     position: relative;
     left: auto; bottom: auto;
@@ -660,14 +635,11 @@ body { background-image: radial-gradient(var(--desk-dot) 1.5px, transparent 1.7p
 
   .desktop { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2rem; }
   .desktop > .win { grid-column: 1 / -1; }
-  .id-card { grid-template-columns: 1fr; }
-  .id-fields div { grid-template-columns: 6rem 1fr; }
   .photos { grid-template-columns: 1fr; max-width: 22rem; margin: 0 auto; gap: 2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
-  .js .desktop .win { opacity: 1; }
-  .ticker-track { white-space: normal; }
+  .js .win:not(.viewer) { opacity: 1; }
 }

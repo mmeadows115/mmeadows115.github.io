@@ -82,8 +82,23 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(begin); else begin();
   }
 
+  /* ---------- headings that type themselves out ---------- */
+  document.querySelectorAll("[data-type]").forEach(function (el) {
+    var full = el.textContent;
+    if (reduce) return;
+    el.setAttribute("aria-label", full);
+    el.textContent = "";
+    var n = 0;
+    setTimeout(function () {
+      var timer = setInterval(function () {
+        el.textContent = full.slice(0, ++n);
+        if (n >= full.length) clearInterval(timer);
+      }, 95);
+    }, 450);
+  });
+
   /* ---------- windows ---------- */
-  var wins = Array.prototype.slice.call(document.querySelectorAll(".desktop .win"));
+  var wins = Array.prototype.slice.call(document.querySelectorAll(".win:not(.viewer)"));
   var z = 10;
 
   // boot in as they scroll into view
