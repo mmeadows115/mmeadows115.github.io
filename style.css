@@ -1,25 +1,35 @@
 /* Matthew Meadows — personal site
    Left column: who I am. Right column: photos. Plain HTML + CSS, no build step. */
 
+/* Calling Code by Ryoichi Tsunekawa (Dharma Type), SIL Open Font License 1.1.
+   Only the Regular weight is free, so everything is set in one weight. */
+@font-face {
+  font-family: "Calling Code";
+  src: url("fonts/CallingCode-Regular.woff2") format("woff2"),
+       url("fonts/CallingCode-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  --paper: #f6f3ec;
-  --ink: #1d1d1b;
-  --muted: #5b584f;
-  --line: #d9d3c4;
-  --accent: #1c7468;   /* old-subway-bench teal */
+  --paper: #ffffff;
+  --ink: #111111;
+  --muted: #8a8a8a;
+  --line: #e6e6e6;
+  --accent: #1c7468;   /* old-subway-bench teal, used sparingly */
 
-  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --font: "Calling Code", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  --side: clamp(310px, 31vw, 430px);
+  --side: clamp(320px, 34vw, 460px);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #161614;
-    --ink: #ece8de;
-    --muted: #a8a498;
-    --line: #34322c;
+    --paper: #121212;
+    --ink: #e9e9e6;
+    --muted: #8d8d88;
+    --line: #2a2a2a;
     --accent: #6cc7b8;
   }
 }
@@ -32,24 +42,26 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--serif);
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  font-family: var(--font);
+  font-size: 0.875rem;          /* 14px, small like the inspo sites */
+  font-weight: 400;
+  font-synthesis: none;         /* no fake bold/italic */
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
+
+h1, h2, h3, strong, b { font-weight: 400; }
 
 a {
   color: inherit;
   text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 a:hover { color: var(--accent); }
 a:focus-visible, .skip:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 1px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
 .skip {
@@ -58,9 +70,7 @@ a:focus-visible, .skip:focus-visible {
   top: -4rem;
   background: var(--ink);
   color: var(--paper);
-  padding: 0.5rem 0.9rem;
-  font-family: var(--mono);
-  font-size: 0.85rem;
+  padding: 0.4rem 0.8rem;
   z-index: 10;
 }
 .skip:focus { top: 1rem; }
@@ -78,63 +88,60 @@ a:focus-visible, .skip:focus-visible {
   top: 0;
   height: 100vh;
   overflow-y: auto;
-  padding: 2.25rem 2.25rem 2rem;
+  padding: 2.5rem 2.5rem 2rem;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 2.25rem;
 }
 
 /* ---------- Left column ---------- */
 
 .name {
-  font-size: 1.25rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 0.875rem;
   text-decoration: none;
 }
 .name:hover { color: var(--ink); }
 
-.where, nav a, .contact, .label {
-  font-family: var(--mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.01em;
-}
-.where { margin: 0.1rem 0 0; color: var(--muted); }
+.where { margin: 0; color: var(--muted); }
 
-nav { display: flex; gap: 1.25rem; }
-nav a {
-  text-decoration: none;
-  padding-bottom: 2px;
-  border-bottom: 1.5px solid transparent;
+nav { display: flex; gap: 0.6rem; }
+nav a { text-decoration: none; color: var(--muted); }
+nav a + a::before {
+  content: "·";
+  margin-right: 0.6rem;
+  color: var(--muted);
 }
-nav a:hover { border-bottom-color: var(--accent); color: var(--ink); }
-nav a[aria-current="page"] { border-bottom-color: var(--accent); }
+nav a:hover { color: var(--ink); }
+nav a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+}
 
 .bio h1 {
-  font-size: clamp(2rem, 3.2vw, 2.6rem);
-  line-height: 1.1;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  margin: 0 0 1.1rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  margin: 0 0 1rem;
 }
-.bio p { margin: 0 0 1rem; max-width: 34ch; }
+.bio p {
+  margin: 0 0 0.9rem;
+  max-width: 46ch;
+  text-indent: 2ch;           /* letter-style paragraph indent */
+}
 .bio p:last-child { margin-bottom: 0; }
 
 .contact {
   margin-top: auto;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 1.1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
+  gap: 0.3rem 1.1rem;
 }
 .contact a { text-decoration: none; color: var(--muted); }
-.contact a:hover { color: var(--accent); }
+.contact a:hover { color: var(--ink); text-decoration: underline; }
 
 /* ---------- Right column: photos ---------- */
 
 .gallery {
-  padding: 2.25rem 3rem 6rem 1rem;
+  padding: 2.5rem 3rem 6rem 1rem;
 }
 
 .photo { margin: 0 0 clamp(3rem, 12vh, 7rem); }
@@ -146,7 +153,6 @@ nav a[aria-current="page"] { border-bottom-color: var(--accent); }
   height: auto;
   object-fit: cover;
   background: var(--line);
-  border-radius: 2px;
 }
 
 /* Off-center on purpose: each photo sits a little differently. */
@@ -161,29 +167,28 @@ nav a[aria-current="page"] { border-bottom-color: var(--accent); }
 
 /* ---------- About page ---------- */
 
-.page { padding: 2.25rem 3rem 5rem 1rem; max-width: 52rem; }
+.page { padding: 2.5rem 3rem 5rem 1rem; max-width: 46rem; }
 .page h1 {
-  font-size: clamp(2rem, 3.4vw, 2.8rem);
-  line-height: 1.1;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  margin: 0 0 1rem;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  margin: 0 0 0.75rem;
 }
-.lead { font-size: 1.25rem; line-height: 1.5; margin: 0 0 2.5rem; max-width: 34ch; }
+.lead { margin: 0 0 2.5rem; max-width: 52ch; }
 
 .facts { margin: 0 0 3rem; }
 .facts > div {
   display: grid;
-  grid-template-columns: 8.5rem 1fr;
+  grid-template-columns: 9rem 1fr;
   gap: 1rem;
-  padding: 1rem 0;
+  padding: 0.8rem 0;
   border-top: 1px solid var(--line);
 }
 .facts > div:last-child { border-bottom: 1px solid var(--line); }
-.facts dt { margin: 0; color: var(--muted); padding-top: 0.15rem; }
+.facts dt { margin: 0; color: var(--muted); }
 .facts dd { margin: 0; }
-.facts ul { margin: 0.6rem 0 0; padding: 0; list-style: none; color: var(--muted); }
-.facts li + li { margin-top: 0.25rem; }
+.facts ul { margin: 0.5rem 0 0; padding: 0; list-style: none; color: var(--muted); }
+.facts li::before { content: "- "; }
+.facts li + li { margin-top: 0.15rem; }
 
 .page .photo { width: 100%; margin: 0; }
 .page .photo img { aspect-ratio: 3 / 2; }
@@ -197,11 +202,10 @@ nav a[aria-current="page"] { border-bottom-color: var(--accent); }
     position: static;
     height: auto;
     overflow: visible;
-    padding: 1.5rem 1.25rem 2rem;
-    gap: 1.5rem;
+    padding: 1.75rem 1.25rem 2.25rem;
+    gap: 1.75rem;
   }
-  .bio p { max-width: 40ch; }
-  .contact { margin-top: 0.5rem; }
+  .contact { margin-top: 0; }
 
   .gallery, .page { padding: 0 1.25rem 3.5rem; }
 
@@ -211,9 +215,9 @@ nav a[aria-current="page"] { border-bottom-color: var(--accent); }
   .photo-c { width: 90%; }
   .photo-a img, .photo-b img, .photo-c img, .page .photo img { aspect-ratio: 4 / 5; }
 
-  .facts > div { grid-template-columns: 1fr; gap: 0.25rem; }
+  .facts > div { grid-template-columns: 1fr; gap: 0.2rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  a, nav a { transition: color 0.15s ease, border-color 0.15s ease; }
+  a { transition: color 0.12s ease; }
 }
