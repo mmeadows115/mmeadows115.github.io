@@ -36,9 +36,13 @@
   --wobble-2: 18px 225px 18px 255px / 255px 18px 225px 18px;
   --wobble-3: 12px 30px 14px 26px / 28px 12px 30px 14px;
 
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
   --font: "Calling Code", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  --side: clamp(320px, 34vw, 460px);
+  /* Everything is sized in rem, and the root size grows with the window:
+     ~15.5px on a laptop, ~18px at 1920px wide, ~21px on a big monitor. */
+  --side: clamp(21rem, 36vw, 38rem);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -58,18 +62,28 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  font-size: clamp(15px, 0.5vw + 8.5px, 24px);
+  /* craft cursor: a little pencil (tip is the hotspot) */
+  cursor: url("images/cursors/pencil.svg") 6 26, auto;
+}
 
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font);
-  font-size: 0.875rem;          /* 14px, small like the inspo sites */
+  font-size: 1rem;
   font-weight: 400;
   font-synthesis: none;         /* no fake bold/italic */
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+}
+
+/* scissors over anything you can click */
+a, button, .photo {
+  cursor: url("images/cursors/scissors.svg") 7 7, pointer;
 }
 
 h1, h2, h3, strong, b { font-weight: 400; }
@@ -119,13 +133,13 @@ a:focus-visible, .skip:focus-visible {
 /* ---------- Left column ---------- */
 
 .bio h1 {
-  font-size: 1.25rem;
+  font-size: 1.45rem;
   line-height: 1.3;
   margin: 0 0 1rem;
 }
 .bio p {
   margin: 0 0 0.9rem;
-  max-width: 46ch;
+  max-width: 44ch;
 }
 .bio p:last-child { margin-bottom: 0; }
 
@@ -134,6 +148,7 @@ a:focus-visible, .skip:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem 1.1rem;
+  font-size: 0.9rem;
 }
 .contact a { text-decoration: none; color: var(--muted); }
 .contact a:hover { color: var(--ink); text-decoration: underline; }
@@ -166,7 +181,7 @@ a:focus-visible, .skip:focus-visible {
   isolation: isolate;
   background: var(--grid-bg);
   border-left: 2px solid var(--frame-ink);
-  padding: 1.5rem 2.5rem 6rem;
+  padding: 1.5rem 2.5rem 7rem;
   min-width: 0;
 }
 .paper::before {
@@ -174,7 +189,7 @@ a:focus-visible, .skip:focus-visible {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("images/graph-paper.svg") 0 0 / 240px 240px repeat;
+  background: url("images/graph-paper.svg") 0 0 / 15rem 15rem repeat;
   opacity: var(--grid-opacity);
   pointer-events: none;
 }
@@ -195,12 +210,13 @@ nav a {
   color: #111;
   border: 2px solid var(--frame-ink);
   border-radius: var(--wobble-3);
-  box-shadow: 3px 3px 0 var(--frame-ink);
+  box-shadow: 0.2rem 0.2rem 0 var(--frame-ink);
   text-decoration: none;
+  transition: rotate 0.3s var(--spring), background-color 0.15s ease;
 }
-nav a:nth-child(1) { transform: rotate(-2deg); }
-nav a:nth-child(2) { transform: rotate(1.5deg); }
-nav a:hover { color: #111; background: var(--yellow); }
+nav a:nth-child(1) { rotate: -2deg; }
+nav a:nth-child(2) { rotate: 1.5deg; }
+nav a:hover { color: #111; background: var(--yellow); rotate: 0deg; }
 nav a[aria-current="page"] { background: var(--teal); }
 
 /* ---------- Photo collage ---------- */
@@ -208,16 +224,21 @@ nav a[aria-current="page"] { background: var(--teal); }
 .gallery {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  max-width: 640px;
+  max-width: max(48rem, 52vw);
   margin: 0 auto;
   padding-top: 1rem;
 }
 
 .photo {
+  --base-tilt: 0deg;
+  --tilt: var(--base-tilt);
   position: relative;
   margin: 0;
   border: 3px solid var(--frame-ink);
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  rotate: var(--tilt);
+  /* gentle idle sway; each photo gets its own speed so they drift out of sync */
+  animation: sway var(--sway, 7s) ease-in-out var(--sway-delay, 0s) infinite;
+  transition: scale 0.35s var(--spring);
 }
 .photo img {
   display: block;
@@ -227,35 +248,90 @@ nav a[aria-current="page"] { background: var(--teal); }
   background: var(--line);
   border: 2px solid var(--frame-ink);
 }
-.photo:hover { z-index: 2; }
+.photo:focus-visible { outline: 2px dashed var(--accent); outline-offset: 0.6rem; }
+
+/* Hover: straighten up, grow a little, and do a quick jiggle */
+.photo:hover,
+.photo:focus-visible {
+  --tilt: calc(var(--base-tilt) * 0.25);
+  z-index: 4;
+  scale: 1.04;
+  animation: jiggle 0.55s ease-in-out 1,
+             sway var(--sway, 7s) ease-in-out 0.55s infinite;
+}
+
+@keyframes sway {
+  0%, 100% { rotate: var(--tilt); translate: 0 0; }
+  25%      { rotate: calc(var(--tilt) + 1.3deg); translate: 0 -0.4rem; }
+  75%      { rotate: calc(var(--tilt) - 1.1deg); translate: 0 0.3rem; }
+}
+@keyframes jiggle {
+  0%   { rotate: var(--tilt); }
+  20%  { rotate: calc(var(--tilt) - 3deg); }
+  40%  { rotate: calc(var(--tilt) + 2.5deg); }
+  60%  { rotate: calc(var(--tilt) - 1.5deg); }
+  80%  { rotate: calc(var(--tilt) + 0.8deg); }
+  100% { rotate: var(--tilt); }
+}
+
+/* Caption: a little paper label that pops out on hover */
+.photo figcaption {
+  position: absolute;
+  left: 50%;
+  top: calc(100% - 1.4rem);
+  z-index: 5;
+  width: max-content;
+  max-width: min(21rem, 110%);
+  padding: 0.45rem 0.75rem;
+  background: var(--frame-white);
+  color: #111;
+  border: 2px solid var(--frame-ink);
+  border-radius: var(--wobble-3);
+  box-shadow: 0.2rem 0.2rem 0 var(--frame-ink);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-align: center;
+  translate: -50% 0;
+  rotate: 2deg;
+  opacity: 0;
+  scale: 0.8;
+  pointer-events: none;
+  transition: opacity 0.18s ease, scale 0.35s var(--spring);
+}
+.photo:nth-child(even) figcaption { rotate: -2.5deg; }
+.photo:hover figcaption,
+.photo:focus-visible figcaption { opacity: 1; scale: 1; }
 
 /* A: polaroid with a strip of tape */
 .photo-a {
+  --base-tilt: -3deg;
+  --sway: 7.5s;
   grid-column: 1 / 8;
   grid-row: 1;
   padding: 0.75rem 0.75rem 2.75rem;
   background: var(--frame-white);
   border-radius: var(--wobble-3);
-  box-shadow: 7px 7px 0 var(--frame-ink);
-  transform: rotate(-3deg);
+  box-shadow: 0.45rem 0.45rem 0 var(--frame-ink);
 }
 .photo-a img { aspect-ratio: 3 / 2; }
 .photo-a::before {
   content: "";
   position: absolute;
-  top: -16px;
+  top: -1rem;
   left: 50%;
-  width: 120px;
-  height: 30px;
+  width: 7.5rem;
+  height: 1.9rem;
   background: var(--tape);
   border-left: 2px dashed rgba(0, 0, 0, 0.15);
   border-right: 2px dashed rgba(0, 0, 0, 0.15);
   transform: translateX(-50%) rotate(-5deg);
 }
-.photo-a:hover { transform: rotate(-1deg) scale(1.03); }
 
 /* B: wobbly teal blob with a star sticker */
 .photo-b {
+  --base-tilt: 4deg;
+  --sway: 6s;
+  --sway-delay: -2s;
   grid-column: 8 / 13;
   grid-row: 1 / 3;
   align-self: start;
@@ -263,8 +339,7 @@ nav a[aria-current="page"] { background: var(--teal); }
   padding: 0.65rem;
   background: var(--teal);
   border-radius: var(--wobble-1);
-  box-shadow: -6px 8px 0 var(--frame-ink);
-  transform: rotate(4deg);
+  box-shadow: -0.4rem 0.5rem 0 var(--frame-ink);
 }
 .photo-b img {
   aspect-ratio: 4 / 5;
@@ -273,55 +348,65 @@ nav a[aria-current="page"] { background: var(--teal); }
 .photo-b::after {
   content: "";
   position: absolute;
-  top: -26px;
-  right: -22px;
-  width: 58px;
-  height: 58px;
+  top: -1.6rem;
+  right: -1.4rem;
+  width: 3.6rem;
+  height: 3.6rem;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M30 4 L37 21 L56 22 L41 34 L46 53 L30 42 L14 53 L19 34 L4 22 L23 21 Z' fill='%23ffd94a' stroke='%23111' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-  transform: rotate(12deg);
+  animation: twirl 3.2s ease-in-out infinite alternate;
 }
-.photo-b:hover { transform: rotate(1deg) scale(1.03); }
+@keyframes twirl {
+  from { transform: rotate(-8deg) scale(0.95); }
+  to   { transform: rotate(22deg) scale(1.08); }
+}
 
 /* C: pink comic frame with a double outline and a doodled heart */
 .photo-c {
-  grid-column: 2 / 9;
+  --base-tilt: -2deg;
+  --sway: 8s;
+  --sway-delay: -5s;
+  grid-column: 2 / 7;
   grid-row: 2;
-  margin-top: 3rem;
+  margin-top: 2.5rem;
   padding: 0.6rem;
   background: var(--pink);
   border-radius: var(--wobble-2);
   outline: 2px solid var(--frame-ink);
-  outline-offset: 6px;
-  transform: rotate(-1.5deg);
+  outline-offset: 0.4rem;
 }
 .photo-c img {
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 3 / 4;
   border-radius: var(--wobble-2);
 }
 .photo-c::after {
   content: "";
   position: absolute;
-  bottom: -30px;
-  left: -28px;
-  width: 54px;
-  height: 50px;
+  bottom: -1.9rem;
+  left: -1.8rem;
+  width: 3.4rem;
+  height: 3.2rem;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 56'%3E%3Cpath d='M30 52 C12 40 3 30 5 18 C7 7 21 4 30 16 C38 3 53 6 55 18 C57 31 47 41 30 52 Z' fill='%23ff9cb8' stroke='%23111' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-  transform: rotate(-14deg);
+  animation: thump 1.6s ease-in-out infinite;
 }
-.photo-c:hover { transform: rotate(0.5deg) scale(1.03); }
+@keyframes thump {
+  0%, 100% { transform: rotate(-14deg) scale(1); }
+  15%      { transform: rotate(-14deg) scale(1.15); }
+  30%      { transform: rotate(-14deg) scale(1); }
+  45%      { transform: rotate(-14deg) scale(1.1); }
+}
 
 /* About page: one photo on the paper */
-.gallery-single { display: block; max-width: 320px; padding-top: 3rem; }
+.gallery-single { display: block; max-width: 21rem; padding-top: 3rem; }
 .gallery-single .photo-b { margin: 0; }
 
 /* ---------- About page text (left column) ---------- */
 
 .page h1 {
-  font-size: 1.25rem;
+  font-size: 1.45rem;
   line-height: 1.3;
   margin: 0 0 0.75rem;
 }
-.lead { margin: 0 0 2rem; max-width: 46ch; }
+.lead { margin: 0 0 2rem; max-width: 44ch; }
 
 .facts { margin: 0; }
 .facts > div {
@@ -337,6 +422,22 @@ nav a[aria-current="page"] { background: var(--teal); }
 .facts ul { margin: 0.5rem 0 0; padding: 0; list-style: none; color: var(--muted); }
 .facts li::before { content: "- "; }
 .facts li + li { margin-top: 0.15rem; }
+
+/* ---------- Touch screens: no hover, so captions are always shown ---------- */
+
+@media (hover: none) {
+  .photo figcaption {
+    position: relative;
+    left: auto;
+    top: auto;
+    display: block;
+    margin: 0.8rem auto -0.2rem;
+    max-width: 100%;
+    translate: none;
+    opacity: 1;
+    scale: 1;
+  }
+}
 
 /* ---------- Small screens: stack, bio first, photos after ---------- */
 
@@ -373,19 +474,20 @@ nav a[aria-current="page"] { background: var(--teal); }
     padding-top: 1rem;
   }
   .photo-a, .photo-b, .photo-c { margin: 0; }
-  .photo-a { width: 88%; }
-  .photo-b { width: 66%; align-self: flex-end; margin-right: 0.75rem; }
-  .photo-c { width: 82%; margin-left: 0.5rem; }
-  .photo-a img, .photo-c img { aspect-ratio: 4 / 5; }
+  .photo-a { width: 90%; }
+  .photo-b { width: 72%; align-self: flex-end; margin-right: 0.75rem; }
+  .photo-c { width: 76%; margin-left: 0.75rem; }
+  .photo-a img { aspect-ratio: 4 / 5; }
 
-  .gallery-single { max-width: 260px; }
+  .gallery-single { max-width: 17rem; }
 
   .facts > div { grid-template-columns: 1fr; gap: 0.2rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .photo { transition: none; }
-  .caret { animation: none; }
+  .photo, .photo:hover, .photo:focus-visible,
+  .photo-b::after, .photo-c::after, .caret { animation: none; }
+  .photo, nav a, .photo figcaption { transition: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
   a { transition: color 0.12s ease; }
