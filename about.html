@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About | Matthew Meadows</title>
+  <title>about · matt meadows</title>
   <meta name="description" content="Work, school, and interests: Matt Meadows, Brooklyn-based data analyst and urban planning student at Hunter College.">
   <meta name="color-scheme" content="light dark">
   <link rel="icon" href="favicon.ico" sizes="any">
@@ -12,68 +12,170 @@
   <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
   <link rel="preload" href="fonts/CallingCode-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
-<body>
-  <div class="layout">
-    <div class="side">
-      <main class="page">
-        <h1>about</h1>
-        <p class="lead">A data analyst in Brooklyn, studying to become an urban planner.</p>
+<body id="top">
+  <a class="skip" href="#desktop">skip to content</a>
 
-        <dl class="facts">
-          <div>
-            <dt>work</dt>
-            <dd>Management consultant and data engineer/analyst at Efficio, a procurement consulting firm.</dd>
-          </div>
-          <div>
-            <dt>school</dt>
-            <dd>
-              Master of Urban Planning, Hunter College.
-              <ul>
-                <li>Intro to Planning</li>
-                <li>Land Use, People and the Environment</li>
-                <li>Urban Data Analysis</li>
-                <li>Intro to GIS</li>
-              </ul>
-            </dd>
-          </div>
-          <div>
-            <dt>skills</dt>
-            <dd>Data analysis and engineering. GIS certificate from UC Davis. Studied computer science and math at Columbia.</dd>
-          </div>
-          <div>
-            <dt>interested in</dt>
-            <dd>Housing development, public transportation, economic development.</dd>
-          </div>
-          <div>
-            <dt>say hi</dt>
-            <dd><a href="mailto:mmeadows115@gmail.com">Email me</a>. Coffee is always a good idea.</dd>
-          </div>
-        </dl>
-      </main>
-
-      <footer class="contact">
-        <a href="mailto:mmeadows115@gmail.com">email</a>
-        <a href="https://www.linkedin.com/in/matthew-meadows-0b257821a/">linkedin</a>
-        <a href="https://github.com/mmeadows115/">github</a>
-        <a href="https://www.instagram.com/matt.lm02/">instagram</a>
-        <a href="https://www.strava.com/athletes/63359459">strava</a>
-      </footer>
+  <header class="menubar">
+    <a class="badge" href="index.html" aria-label="matt meadows, home">
+      <img src="images/avatar.svg" alt="" width="32" height="32">
+      <span class="badge-text"><b>matt meadows</b><small>data analyst · brooklyn</small></span>
+    </a>
+    <nav class="tabs" aria-label="Main">
+      <a href="index.html">home</a>
+      <a href="about.html" aria-current="page">about</a>
+    </nav>
+    <div class="tray">
+      <button class="sky-btn" type="button" data-sky title="Change the sky in the scene"><span class="sky-label">sky:</span> <span data-sky-name>auto</span></button>
+      <span class="clock" title="Local time in Brooklyn"><i class="live" aria-hidden="true"></i>bk <time data-clock>--:--</time></span>
     </div>
+  </header>
 
-    <div class="paper">
-      <nav aria-label="Main">
-        <a href="index.html">home</a>
-        <a href="about.html" aria-current="page">about</a>
-      </nav>
-
-      <div class="gallery gallery-single">
-        <figure class="photo photo-b" tabindex="0">
-          <img src="images/picnic-mobile.jpg" alt="Matt and his friend Kenny at a picnic table on a sunny day, a paper bag of hot dogs in front of them" loading="lazy">
-          <figcaption>me and my friend kenny getting gus's hot dogs in watervliet, ny on our way to montreal</figcaption>
-        </figure>
+  <main>
+    <section class="hero hero-sm" aria-label="Intro">
+      <canvas data-scene tabindex="0" role="img"
+        aria-label="Pixel-art Brooklyn waterfront showing the current sky in New York, with a little pixel Matt walking along the promenade. Click or tap to send him somewhere; arrow keys work too."></canvas>
+      <div class="dialog" data-dialog>
+        <img class="dialog-face" src="images/avatar.svg" alt="" width="64" height="64">
+        <p class="dialog-name" aria-hidden="true">matt</p>
+        <div class="dialog-lines">
+          <p data-line>this is the longer version: work, school, and what i'm into.</p>
+        </div>
+        <button class="dialog-next" type="button" data-next aria-label="Next line">▼</button>
       </div>
-    </div>
-  </div>
+    </section>
+
+    <section class="desktop" id="desktop" aria-label="About Matt">
+      <article class="win win-about" style="--title: var(--indigo)" aria-labelledby="t-about">
+        <header class="win-bar">
+          <span class="win-dot" aria-hidden="true"></span>
+          <h2 id="t-about">about.txt</h2>
+          <button class="win-min" type="button" data-min aria-expanded="true" aria-label="Minimize about.txt">–</button>
+        </header>
+        <div class="win-body">
+          <h1 class="hello">about</h1>
+          <p class="lead">A data analyst in Brooklyn, studying to become an urban planner.</p>
+          <p>I spend my days with data and my free time on foot, on a bike, or across a chess board. I'm most interested in how housing, transit, and economic development shape what it feels like to live in New York.</p>
+        </div>
+      </article>
+
+      <article class="win win-id" style="--title: var(--teal)" aria-labelledby="t-photo">
+        <header class="win-bar">
+          <span class="win-dot" aria-hidden="true"></span>
+          <h2 id="t-photo">kenny_and_me.jpg</h2>
+          <button class="win-min" type="button" data-min aria-expanded="true" aria-label="Minimize photo">–</button>
+        </header>
+        <div class="win-body">
+          <ul class="photos photos-one">
+            <li>
+              <button class="photo" type="button" data-full="images/picnic-mobile.jpg">
+                <img src="images/picnic-mobile.jpg" alt="Matt and his friend Kenny at a picnic table on a sunny day, a paper bag of hot dogs in front of them" loading="lazy">
+                <span class="photo-cap">me and my friend kenny getting gus's hot dogs in watervliet, ny on our way to montreal</span>
+                <span class="photo-view" aria-hidden="true">view ▸</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="win win-half" style="--title: var(--tomato)" aria-labelledby="t-work">
+        <header class="win-bar">
+          <span class="win-dot" aria-hidden="true"></span>
+          <h2 id="t-work">work.log</h2>
+          <button class="win-min" type="button" data-min aria-expanded="true" aria-label="Minimize work.log">–</button>
+        </header>
+        <div class="win-body">
+          <p class="log-head"><span class="tag">now</span> Efficio</p>
+          <p>Management consultant and data engineer/analyst at Efficio, a procurement consulting firm.</p>
+        </div>
+      </article>
+
+      <article class="win win-half" style="--title: var(--sun); --title-ink: var(--line)" aria-labelledby="t-school">
+        <header class="win-bar">
+          <span class="win-dot" aria-hidden="true"></span>
+          <h2 id="t-school">school/</h2>
+          <button class="win-min" type="button" data-min aria-expanded="true" aria-label="Minimize school">–</button>
+        </header>
+        <div class="win-body">
+          <p class="log-head"><span class="tag">now</span> Master of Urban Planning, Hunter College</p>
+          <ul class="files">
+            <li>Intro to Planning</li>
+            <li>Land Use, People and the Environment</li>
+            <li>Urban Data Analysis</li>
+            <li>Intro to GIS</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="win win-half" style="--title: var(--indigo)" aria-labelledby="t-skills">
+        <header class="win-bar">
+          <span class="win-dot" aria-hidden="true"></span>
+          <h2 id="t-skills">skills.cfg</h2>
+          <button class="win-min" type="button" data-min aria-expanded="true" aria-label="Minimize skills">–</button>
+        </header>
+        <div class="win-body">
+          <ul class="arrows">
+            <li>Data analysis and engineering</li>
+            <li>GIS certificate from UC Davis</li>
+            <li>Computer science and math at Columbia</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="win win-half" style="--title: var(--pink); --title-ink: var(--line)" aria-labelledby="t-interests">
+        <header class="win-bar">
+          <span class="win-dot" aria-hidden="true"></span>
+          <h2 id="t-interests">interested_in/</h2>
+          <button class="win-min" type="button" data-min aria-expanded="true" aria-label="Minimize interests">–</button>
+        </header>
+        <div class="win-body">
+          <ul class="likes likes-sm">
+            <li><img src="images/icons/housing.svg" alt="" width="12" height="12">housing development</li>
+            <li><img src="images/icons/transit.svg" alt="" width="12" height="12">public transportation</li>
+            <li><img src="images/icons/economy.svg" alt="" width="12" height="12">economic development</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="win win-wide" style="--title: var(--teal)" aria-labelledby="t-contact">
+        <header class="win-bar">
+          <span class="win-dot" aria-hidden="true"></span>
+          <h2 id="t-contact">say_hi.exe</h2>
+          <button class="win-min" type="button" data-min aria-expanded="true" aria-label="Minimize say_hi">–</button>
+        </header>
+        <div class="win-body">
+          <p class="contact-lead">Email me. Coffee is always a good idea.</p>
+          <ul class="btns btns-row">
+            <li><a class="btn" href="mailto:mmeadows115@gmail.com"><span>email</span><i aria-hidden="true">▸</i></a></li>
+            <li><a class="btn" href="https://www.linkedin.com/in/matthew-meadows-0b257821a/"><span>linkedin</span><i aria-hidden="true">▸</i></a></li>
+            <li><a class="btn" href="https://github.com/mmeadows115/"><span>github</span><i aria-hidden="true">▸</i></a></li>
+            <li><a class="btn" href="https://www.instagram.com/matt.lm02/"><span>instagram</span><i aria-hidden="true">▸</i></a></li>
+            <li><a class="btn" href="https://www.strava.com/athletes/63359459"><span>strava</span><i aria-hidden="true">▸</i></a></li>
+          </ul>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>built by hand in brooklyn, ny · © 2026 matt meadows</p>
+    <a href="#top" class="foot-top">▲ back to top</a>
+  </footer>
+
+  <dialog class="viewer win" aria-labelledby="t-viewer" style="--title: var(--indigo)">
+    <header class="win-bar">
+      <span class="win-dot" aria-hidden="true"></span>
+      <h2 id="t-viewer">viewer.exe</h2>
+      <button class="win-min" type="button" data-close aria-label="Close photo">×</button>
+    </header>
+    <figure class="viewer-body">
+      <img alt="">
+      <figcaption></figcaption>
+    </figure>
+  </dialog>
+
+  <script src="scene.js"></script>
+  <script src="site.js"></script>
 </body>
 </html>
