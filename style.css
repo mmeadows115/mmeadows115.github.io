@@ -341,7 +341,7 @@ body { background-image: radial-gradient(var(--desk-dot) 1.5px, transparent 1.7p
 }
 .win.is-dragging { box-shadow: 0.7rem 0.7rem 0 var(--line); }
 
-.win-photos { grid-column: span 12; }
+.win-projects, .win-photos { grid-column: span 12; }
 
 /* windows "boot" in, a few chunky frames at a time */
 .js .win:not(.viewer) { opacity: 0; }
@@ -412,6 +412,10 @@ body { background-image: radial-gradient(var(--desk-dot) 1.5px, transparent 1.7p
   background: var(--tomato);
   animation: blink 1s steps(1) infinite;
 }
+
+/* projects */
+.projects { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
+.projects .desc { margin-bottom: 0; }
 
 /* photos */
 .photos {
