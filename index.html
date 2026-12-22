@@ -88,8 +88,24 @@
       </div>
     </section>
 
-    <section class="desktop" id="photos" aria-label="Photos">
-      <article class="win win-photos" style="--title: var(--teal)" aria-labelledby="t-photos">
+    <section class="desktop" aria-label="Projects and photos">
+      <article class="win win-projects" id="projects" style="--title: var(--sun); --title-ink: #1d1b3a" aria-labelledby="t-projects">
+        <header class="win-bar">
+          <span class="win-dot" aria-hidden="true"></span>
+          <h2 id="t-projects">projects/ <small>1 item</small></h2>
+          <button class="win-min" type="button" data-min aria-expanded="true" aria-label="Minimize projects">–</button>
+        </header>
+        <div class="win-body">
+          <ul class="projects">
+            <li>
+              <h3><a href="https://mattmeadows.online/citibike-insights/">Citi Bike availability forecast</a></h3>
+              <p class="desc">Shows the odds that a station will still have the bikes, e-bikes, or open docks you need by the time you get there.</p>
+            </li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="win win-photos" id="photos" style="--title: var(--teal)" aria-labelledby="t-photos">
         <header class="win-bar">
           <span class="win-dot" aria-hidden="true"></span>
           <h2 id="t-photos">photos/ <small>3 items</small></h2>
