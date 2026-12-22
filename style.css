@@ -28,6 +28,8 @@
   --pink: #ff8fb1;
   --led: #ffb347;
   --purple-ink: #4a43d6;
+  --lose: #e8552f; /* map colors, checked for color blindness and contrast */
+  --gain: #4a43d6;
 
   --shadow: 0.3rem 0.3rem 0 var(--line);
   --radius: 0.4rem;
@@ -46,6 +48,8 @@
     --muted: #a7a4d2;
     --soft: #2a2856;
     --purple-ink: #aaa5ff;
+    --lose: #e8623f;
+    --gain: #8f89f7;
   }
 }
 
@@ -341,7 +345,7 @@ body { background-image: radial-gradient(var(--desk-dot) 1.5px, transparent 1.7p
 }
 .win.is-dragging { box-shadow: 0.7rem 0.7rem 0 var(--line); }
 
-.win-projects, .win-photos { grid-column: span 12; }
+.win-project, .win-photos { grid-column: span 12; }
 
 /* windows "boot" in, a few chunky frames at a time */
 .js .win:not(.viewer) { opacity: 0; }
@@ -413,9 +417,37 @@ body { background-image: radial-gradient(var(--desk-dot) 1.5px, transparent 1.7p
   animation: blink 1s steps(1) infinite;
 }
 
-/* projects */
-.projects { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25rem; }
-.projects .desc { margin-bottom: 0; }
+/* projects: text and chart on the left, map on the right */
+.project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  gap: 1.5rem 3rem;
+}
+.project .desc { margin-bottom: 0; }
+.project figure { margin: 0; }
+.project figcaption { margin-bottom: 0.6rem; font-size: 0.85rem; line-height: 1.5; }
+.project svg { display: block; width: 100%; height: auto; }
+.project svg text { font-family: var(--font); fill: var(--muted); }
+.project-map { grid-column: 2; grid-row: 1 / span 3; }
+.win-body .project-source { margin: 0; font-size: 0.8rem; color: var(--muted); }
+.key::before { content: ""; display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.35em; background: var(--dot); }
+.key.lose { --dot: var(--lose); }
+.key.gain { --dot: var(--gain); }
+.station-map { max-width: 28rem; }
+.station-map path { fill: none; stroke-linecap: square; stroke: var(--muted); stroke-width: 4; }
+.station-map .even { opacity: 0.55; }
+.station-map [class^="lose"] { stroke: var(--lose); }
+.station-map [class^="gain"] { stroke: var(--gain); }
+.station-map [class$="-1"] { stroke-width: 6; }
+.station-map [class$="-2"] { stroke-width: 11; }
+.station-map [class$="-3"] { stroke-width: 18; }
+.station-map text { font-size: 26px; stroke: var(--win); stroke-width: 8; paint-order: stroke; }
+.hours text { font-size: 13px; }
+.hours line, .hours polyline { fill: none; stroke: var(--ink); }
+.hours .grid { stroke: var(--desk-dot); }
+.hours .weekday, .hours .weekend { stroke-width: 2.5; }
+.hours .weekend { stroke-dasharray: 6 5; }
 
 /* photos */
 .photos {
@@ -732,7 +764,21 @@ body { background-image: radial-gradient(var(--desk-dot) 1.5px, transparent 1.7p
   .win-stack { gap: 1.5rem; }
   .cols { grid-template-columns: 1fr; gap: 1.5rem; }
   .cols > .entry + .entry { padding: 1.5rem 0 0; border-left: 0; border-top: 2px dashed var(--desk-dot); }
+  .project { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 1.5rem; }
+  .project-map { grid-column: auto; grid-row: auto; }
   .photos { grid-template-columns: 1fr; max-width: 22rem; margin: 0 auto; gap: 2rem; }
+}
+
+/* phones: three tabs, the avatar and the sky button on one line */
+@media (max-width: 480px) {
+  .menubar { gap: 0.4rem; padding: 0.4rem 0.5rem; font-size: 0.8rem; }
+  .badge { flex: none; }
+  .badge img { width: 1.9rem; height: 1.9rem; }
+  .tabs { gap: 0.3rem; }
+  .tabs a, .sky-btn { padding: 0.35rem 0.35rem; white-space: nowrap; }
+}
+@media (max-width: 350px) {
+  .badge { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
