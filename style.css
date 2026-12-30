@@ -540,10 +540,12 @@ body { background-image: radial-gradient(var(--desk-dot) 1.5px, transparent 1.7p
 .desktop-resume { align-items: stretch; }
 .win-summary { grid-column: span 8; }
 .win-pdf { grid-column: span 4; }
-.win-edu, .win-skills { grid-column: span 12; }
-.win-exp { grid-column: span 8; }
+.win-edu { grid-column: span 12; }
+.win-cert { grid-column: span 4; }
+.win-skills { grid-column: span 8; }
+.win-exp { grid-column: span 7; }
 .win-stack {
-  grid-column: span 4;
+  grid-column: span 5;
   display: grid;
   grid-template-rows: auto 1fr;
   gap: 2rem;
